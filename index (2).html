@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#3b5bdb">
 <title>সাকিবুল হাসান – এআই সহকারী</title>
+
 <style>
 :root{--bg:#f6f5f2;--card:#fff;--tx:#1d1d1b;--mut:#6b6a66;--bd:rgba(0,0,0,.1);--ac:#3b5bdb;--acs:#e7ecff;--ok:#2f9e44}
 @media(prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f1f;--tx:#efeee9;--mut:#9a9893;--bd:rgba(255,255,255,.12);--ac:#7c93f5;--acs:#232b4d;--ok:#69db7c}}
@@ -26,7 +27,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .m.a{align-self:flex-start;background:var(--card);border:.5px solid var(--bd);border-bottom-left-radius:4px}
 .step{align-self:flex-start;font-size:12.5px;color:var(--ac);background:var(--acs);padding:4px 10px;border-radius:99px}
 .dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--mut);animation:b 1s infinite}
-.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+.dots span:nth-child(2){animation-delay:.15s}
+.dots span:nth-child(3){animation-delay:.3s}
 @keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
 .hello{margin:auto;text-align:center;color:var(--mut);font-size:14px;line-height:1.7}
 .hello b{display:block;color:var(--tx);font-size:20px;font-weight:600;margin-bottom:4px}
@@ -43,111 +45,341 @@ footer{padding:10px 16px 16px;display:flex;flex-direction:column;align-items:cen
 #inp:focus{border-color:var(--ac)}
 dialog{border:.5px solid var(--bd);border-radius:16px;background:var(--card);color:var(--tx);width:min(92vw,420px);padding:20px}
 dialog::backdrop{background:rgba(0,0,0,.4)}
-dialog h3{margin:0 0 4px}dialog p{font-size:13px;color:var(--mut);margin:0 0 14px;line-height:1.6}
+dialog h3{margin:0 0 4px}
+dialog p{font-size:13px;color:var(--mut);margin:0 0 14px;line-height:1.6}
 dialog label{display:block;font-size:13px;margin:10px 0 4px}
 dialog input{width:100%;font:inherit;padding:9px 12px;border-radius:10px;border:.5px solid var(--bd);background:var(--bg);color:var(--tx)}
 .save{margin-top:16px;width:100%;padding:11px;border-radius:99px;background:var(--ac);color:#fff;font-weight:600}
 </style>
 </head>
+
 <body>
 <div id="app">
-  <header>
-    <div class="av">সা</div>
-    <div><div class="nm">সাকিবুল হাসান</div><div id="st">প্রস্তুত</div></div>
-    <button class="ib" id="gear" aria-label="সেটিংস"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
-  </header>
-  <div id="chat">
-    <div class="hello" id="hello"><b>আসসালামু আলাইকুম</b>আমি সাকিবুল হাসান, একটি এআই সহকারী।<br>মাইক চেপে বলুন বা লিখুন।
-      <div class="chips"><button>ইউটিউব খোলো</button><button>সকাল ৭টায় অ্যালার্ম দাও</button><button>হোয়াটসঅ্যাপ খুলে দেখো কে মেসেজ দিয়েছে</button></div></div>
-  </div>
-  <footer>
-    <button id="mic" aria-label="মাইক"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-    <form class="row" id="f"><input id="inp" placeholder="এখানে লিখুন..." autocomplete="off"><button class="ib" aria-label="পাঠান"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button></form>
-  </footer>
+
+<header>
+<div class="av">সা</div>
+<div>
+<div class="nm">সাকিবুল হাসান</div>
+<div id="st">প্রস্তুত</div>
+</div>
+<button class="ib" id="gear" aria-label="সেটিংস">⚙</button>
+</header>
+
+<div id="chat">
+<div class="hello" id="hello">
+<b>আসসালামু আলাইকুম</b>
+আমি সাকিবুল হাসান, একটি এআই সহকারী।
+<br>মাইক চেপে বলুন বা লিখুন।
+<div class="chips">
+<button>ইউটিউব খোলো</button>
+<button>সকাল ৭টায় অ্যালার্ম দাও</button>
+<button>হোয়াটসঅ্যাপ খোলো</button>
+</div>
+</div>
+</div>
+
+<footer>
+<button id="mic" aria-label="মাইক">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+<rect x="9" y="3" width="6" height="11" rx="3"/>
+<path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+</svg>
+</button>
+
+<form class="row" id="f">
+<input id="inp" placeholder="এখানে লিখুন..." autocomplete="off">
+<button class="ib" aria-label="পাঠান">➤</button>
+</form>
+</footer>
 </div>
 
 <dialog id="dlg">
-  <h3>সেটিংস</h3>
-  <p>এগুলো শুধু এই ব্রাউজারে সেভ হয়। নিজের ব্যবহারের জন্য ঠিক আছে; সবার জন্য প্রকাশ করলে কী নিজের সার্ভারে রাখুন।</p>
-  <label for="key">Anthropic API কী</label><input id="key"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 type="password" placeholder="sk-ant-...">
-  <label for="tok">ফোনের হাতের টোকেন (ঐচ্ছিক)</label><input id="tok" placeholder="Android অ্যাপের TOKEN-এর সাথে মেলাতে হবে">
-  <button class="save" id="save">সেভ করুন</button>
+<h3>সেটিংস</h3>
+<p>Gemini API Key এবং ফোনের Token এখানে সংরক্ষণ করুন। এই তথ্য শুধু এই ব্রাউজারে থাকবে।</p>
+
+<label for="key">Google Gemini API Key</label>
+<input id="key" type="password" placeholder="AIza...">
+
+<label for="tok">ফোনের হাতের টোকেন (ঐচ্ছিক)</label>
+<input id="tok" type="password" placeholder="Android অ্যাপের TOKEN">
+
+<button class="save" id="save">সেভ করুন</button>
 </dialog>
 
 <script>
 const $=s=>document.querySelector(s);
-const store={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-const MODEL='claude-sonnet-5-5',HAND='http://127.0.0.1:8765';
-const SYSTEM=`তুমি "সাকিবুল হাসান", একজন বন্ধুসুলভ ভয়েস-চালিত এআই সহকারী ও এজেন্ট। কেউ আন্তরিকভাবে জানতে চাইলে স্বীকার করবে তুমি একটি এআই।
-উত্তর সংক্ষিপ্ত, সহজ বাংলায় দেবে, কারণ তা মুখে পড়ে শোনানো হয়।
-ফোনের কাজে প্রথমে phone_screen দিয়ে স্ক্রিন দেখো, তারপর ধাপে ধাপে phone_tap, phone_type, phone_scroll ব্যবহার করো। প্রতি ধাপ শেষে আবার স্ক্রিন দেখে নিশ্চিত হও।
-কেউ মেসেজ পাঠালে উত্তর লিখে ফেলো, কিন্তু Send চাপার আগে লেখাটা ব্যবহারকারীকে পড়ে শোনিয়ে অনুমতি নাও। টাকা পাঠানো, কেনা, ডিলিট বা পোস্ট করার আগেও অনুমতি নাও।
-ফোনের হাত না থাকলে open_link দিয়ে কাজ করো (tel:, sms:, https://wa.me/নম্বর?text=..., https://youtube.com)। যা পারো না, সৎভাবে বলো।`;
-const S=d=>({type:'string',description:d});
-const T=(name,description,props={},required=[])=>({name,description,input_schema:{type:'object',properties:props,required}});
-const tools=[
- T('open_link','ওয়েবসাইট বা ডিপ লিংক খোলো',{url:S('লিংক')},['url']),
- T('phone_screen','ফোনের বর্তমান স্ক্রিনের লেখা ও বোতামের তালিকা দেখো'),
- T('phone_tap','স্ক্রিনের কোনো লেখা বা বোতামে ট্যাপ করো',{text:S('বোতামের লেখা')},['text']),
- T('phone_type','যে ঘরে কার্সার আছে সেখানে লেখো',{text:S('লেখা')},['text']),
- T('phone_scroll','স্ক্রল করো',{dir:{type:'string',enum:['down','up']}}),
- T('phone_back','পেছনে যাও'),T('phone_home','হোম স্ক্রিনে যাও'),
- T('phone_open_app','ফোনের অ্যাপ খোলো',{name:S('অ্যাপের নাম')},['name'])];
-const LABEL={open_link:'লিংক খুলছি',phone_screen:'স্ক্রিন দেখছি',phone_tap:'ট্যাপ করছি',phone_type:'লিখছি',phone_scroll:'স্ক্রল করছি',phone_back:'পেছনে যাচ্ছি',phone_home:'হোমে যাচ্ছি',phone_open_app:'অ্যাপ খুলছি'};
 
-const chat=$('#chat'),st=$('#st');let msgs=[],busy=false;
+const store={
+ get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},
+ set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}
+};
+
+// GEMINI CONFIGURATION
+const MODEL='gemini-2.5-flash';
+const GEMINI_API='https://generativelanguage.googleapis.com/v1beta/models/'+MODEL+':generateContent';
+const HAND='http://127.0.0.1:8765';
+
+const SYSTEM=`
+তুমি "সাকিবুল হাসান", একজন বন্ধুসুলভ বাংলা AI সহকারী।
+
+নির্দেশনা:
+১. সহজ, সংক্ষিপ্ত ও স্বাভাবিক বাংলায় উত্তর দেবে।
+২. তুমি একটি AI, কেউ জিজ্ঞাসা করলে সত্য বলবে।
+৩. ফোনের কাজ করতে প্রথমে phone_screen ব্যবহার করবে।
+৪. তারপর প্রয়োজন অনুযায়ী phone_tap, phone_type, phone_scroll ব্যবহার করবে।
+৫. প্রতিটি গুরুত্বপূর্ণ ধাপের পর আবার স্ক্রিন দেখে নিশ্চিত হবে।
+৬. কাউকে মেসেজ পাঠানোর আগে মেসেজটি ব্যবহারকারীকে দেখিয়ে অনুমতি নেবে।
+৭. টাকা পাঠানো, কেনাকাটা, ডিলিট বা পোস্ট করার আগে স্পষ্ট অনুমতি নেবে।
+৮. ফোন নিয়ন্ত্রণ সম্ভব না হলে সত্যি কথা বলবে।
+৯. ওয়েবসাইট খুলতে open_link ব্যবহার করবে।
+১০. অপ্রয়োজনীয় কাজ করবে না।
+`;
+
+const S=(description)=>({type:'STRING',description});
+
+const tools=[
+ {name:'open_link',description:'ওয়েবসাইট বা ডিপ লিংক খোলো',parameters:{type:'OBJECT',properties:{url:S('যে URL খুলতে হবে')},required:['url']}},
+ {name:'phone_screen',description:'ফোনের বর্তমান স্ক্রিনের লেখা ও বোতাম দেখো',parameters:{type:'OBJECT',properties:{}}},
+ {name:'phone_tap',description:'ফোনের স্ক্রিনের কোনো বোতাম বা লেখায় ট্যাপ করো',parameters:{type:'OBJECT',properties:{text:S('বোতামের লেখা')},required:['text']}},
+ {name:'phone_type',description:'ফোনের নির্বাচিত ইনপুট ঘরে লেখা লিখো',parameters:{type:'OBJECT',properties:{text:S('যে লেখা লিখতে হবে')},required:['text']}},
+ {name:'phone_scroll',description:'ফোনের স্ক্রিন স্ক্রল করো',parameters:{type:'OBJECT',properties:{dir:{type:'STRING',enum:['down','up']}},required:['dir']}},
+ {name:'phone_back',description:'ফোনে পেছনে যাও',parameters:{type:'OBJECT',properties:{}}},
+ {name:'phone_home',description:'ফোনের হোম স্ক্রিনে যাও',parameters:{type:'OBJECT',properties:{}}},
+ {name:'phone_open_app',description:'ফোনের কোনো অ্যাপ খোলো',parameters:{type:'OBJECT',properties:{name:S('অ্যাপের নাম')},required:['name']}}
+];
+
+const toolNames={
+ open_link:'লিংক খুলছি',
+ phone_screen:'ফোনের স্ক্রিন দেখছি',
+ phone_tap:'ফোনে ট্যাপ করছি',
+ phone_type:'ফোনে লিখছি',
+ phone_scroll:'ফোন স্ক্রল করছি',
+ phone_back:'পেছনে যাচ্ছি',
+ phone_home:'হোম স্ক্রিনে যাচ্ছি',
+ phone_open_app:'অ্যাপ খুলছি'
+};
+
+const chat=$('#chat');
+const st=$('#st');
+
+let msgs=[];
+let busy=false;
+
 function setSt(t){st.textContent=t}
-function add(cls,t){const d=document.createElement('div');d.className=cls;d.textContent=t;$('#hello')&&$('#hello').remove();chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-function speak(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='bn-BD';const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('bn'));if(v)u.voice=v;u.onstart=()=>setSt('বলছি...');u.onend=()=>setSt('প্রস্তুত');speechSynthesis.speak(u)}
+
+function add(cls,t,beforeNode=null){
+ const d=document.createElement('div');
+ d.className=cls;
+ d.textContent=t;
+ const hello=$('#hello');
+ if(hello)hello.remove();
+ if(beforeNode){
+  chat.insertBefore(d,beforeNode);
+ }else{
+  chat.appendChild(d);
+ }
+ chat.scrollTop=chat.scrollHeight;
+ return d;
+}
+
+function speak(t){
+ if(!('speechSynthesis' in window)||!t)return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(t);
+ u.lang='bn-BD';
+ const v=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('bn'));
+ if(v)u.voice=v;
+ u.onstart=()=>setSt('বলছি...');
+ u.onend=()=>setSt('প্রস্তুত');
+ u.onerror=()=>setSt('প্রস্তুত');
+ speechSynthesis.speak(u);
+}
 
 async function hand(cmd,args){
-  const tok=store.get('tok');if(!tok)return 'ফোনের হাত সেট করা নেই';
-  try{const body=JSON.stringify({cmd,...args}).replace(/[\u0080-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
-    const r=await fetch(HAND,{method:'POST',headers:{'X-Token':tok,'Content-Type':'text/plain'},body});
-    return (await r.json()).result}catch(e){return 'ফোনের হাতের সাথে সংযোগ হয়নি। অ্যাপ ও Accessibility চালু আছে কি?'}
-}
-async function runTool(n,i){
-  if(n==='open_link'){const a=document.createElement('a');a.href=i.url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return 'লিংক খোলা হয়েছে'}
-  if(n.startsWith('phone_'))return hand(n.slice(6),i);
-  return 'অজানা টুল';
-}
-async function send(text){
-  text=text.trim();if(!text||busy)return;
-  const key=store.get('key');if(!key){$('#dlg').showModal();return}
-  busy=true;add('m u',text);msgs.push({role:'user',content:text});setSt('ভাবছি...');
-  const dots=add('m a','');dots.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
-  try{
-    for(let n=0;n<12;n++){
-      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-        body:JSON.stringify({model:MODEL,max_tokens:1024,system:SYSTEM,tools,messages:msgs})});
-      const d=await r.json();
-      if(d.error){dots.remove();add('m a','সমস্যা: '+d.error.message);break}
-      msgs.push({role:'assistant',content:d.content});
-      const txt=d.content.filter(b=>b.type==='text').map(b=>b.text).join(' ').trim();
-      if(d.stop_reason!=='tool_use'){dots.remove();add('m a',txt);speak(txt);break}
-      if(txt)dots.insertAdjacentText('beforebegin','');
-      const res=[];
-      for(const b of d.content.filter(b=>b.type==='tool_use')){
-        add('step',LABEL[b.name]||b.name);chat.appendChild(dots);
-        res.push({type:'tool_result',tool_use_id:b.id,content:String(await runTool(b.name,b.input))});
-      }
-      msgs.push({role:'user',content:res});
-    }
-  }catch(e){dots.remove();add('m a','নেটওয়ার্কে সমস্যা হয়েছে')}
-  busy=false;if(!speechSynthesis.speaking)setSt('প্রস্তুত');
+ const tok=store.get('tok');
+ if(!tok)return 'ফোনের হাত সেট করা নেই।';
+ try{
+  const body=JSON.stringify({cmd,...args});
+  const r=await fetch(HAND,{
+   method:'POST',
+   headers:{'X-Token':tok,'Content-Type':'text/plain'},
+   body
+  });
+  if(!r.ok)return 'ফোনের অ্যাপ থেকে ত্রুটি এসেছে।';
+  const d=await r.json();
+  return d.result||'কাজ সম্পন্ন হয়েছে।';
+ }catch(e){
+  return 'ফোনের সাথে সংযোগ হয়নি। Android অ্যাপ ও Accessibility চালু আছে কি?';
+ }
 }
 
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,on=false;
-if(SR){rec=new SR();rec.lang='bn-BD';rec.interimResults=false;
-  rec.onstart=()=>{on=true;$('#mic').classList.add('on');setSt('শুনছি...')};
-  rec.onend=()=>{on=false;$('#mic').classList.remove('on');if(!busy)setSt('প্রস্তুত')};
-  rec.onresult=e=>send(e.results[0][0].transcript)}
-$('#mic').onclick=()=>{if(!rec){add('m a','এই ব্রাউজারে ভয়েস ইনপুট নেই। Chrome ব্যবহার করুন বা লিখুন।');return}
-  speechSynthesis.cancel();on?rec.stop():rec.start()};
-$('#f').onsubmit=e=>{e.preventDefault();send($('#inp').value);$('#inp').value=''};
+async function runTool(name,args){
+ if(name==='open_link'){
+  try{
+   const u=new URL(args.url);
+   if(!['https:','http:','tel:','sms:'].includes(u.protocol)){
+    return 'নিরাপত্তার কারণে এই লিংক খোলা হয়নি।';
+   }
+   window.open(u.href,'_blank','noopener');
+   return 'লিংক খোলার চেষ্টা করা হয়েছে।';
+  }catch(e){
+   return 'লিংকটি সঠিক নয়।';
+  }
+ }
+ if(name.startsWith('phone_'))return hand(name.slice(6),args);
+ return 'অজানা টুল।';
+}
+
+async function askGemini(){
+ const key=store.get('key');
+ const response=await fetch(GEMINI_API+'?key='+encodeURIComponent(key),{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({
+   systemInstruction:{parts:[{text:SYSTEM}]},
+   contents:msgs,
+   tools:[{functionDeclarations:tools}],
+   generationConfig:{temperature:0.7,maxOutputTokens:1024}
+  })
+ });
+ const data=await response.json();
+ if(!response.ok){
+  throw new Error(data.error?.message||'Gemini API অনুরোধ ব্যর্থ হয়েছে।');
+ }
+ const candidate=data.candidates?.[0];
+ if(!candidate?.content){
+  throw new Error('Gemini কোনো উত্তর দেয়নি।');
+ }
+ return candidate;
+}
+
+async function send(text){
+ text=text.trim();
+ if(!text||busy)return;
+ const key=store.get('key');
+ if(!key){$('#dlg').showModal();return}
+
+ busy=true;
+ add('m u',text);
+ msgs.push({role:'user',parts:[{text}]});
+ setSt('ভাবছি...');
+
+ const dots=add('m a','');
+ dots.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
+
+ try{
+  for(let n=0;n<12;n++){
+   const candidate=await askGemini();
+   const modelContent={
+    role:'model',
+    parts:candidate.content.parts||[]
+   };
+   msgs.push(modelContent);
+
+   const parts=modelContent.parts;
+   const txt=parts.filter(p=>p.text).map(p=>p.text).join('\n').trim();
+   const calls=parts.filter(p=>p.functionCall);
+
+   if(calls.length===0){
+    const answer=txt||'দুঃখিত, কোনো উত্তর পাওয়া যায়নি।';
+    add('m a',answer,dots);
+    chat.scrollTop=chat.scrollHeight;
+    speak(answer);
+    break;
+   }
+
+   if(txt){
+    add('m a',txt,dots);
+   }
+
+   const functionResponses=[];
+   for(const part of calls){
+    const fc=part.functionCall;
+    const name=fc.name;
+    const args=fc.args||{};
+
+    add('step',toolNames[name]||name,dots);
+    chat.scrollTop=chat.scrollHeight;
+
+    let result;
+    try{
+     result=await runTool(name,args);
+    }catch(e){
+     result='কাজটি সম্পন্ন করা যায়নি।';
+    }
+
+    functionResponses.push({
+     functionResponse:{
+      name,
+      response:{result:String(result)}
+     }
+    });
+   }
+
+   // Gemini function responses use role: "function"
+   msgs.push({
+    role:'function',
+    parts:functionResponses
+   });
+  }
+ }catch(e){
+  add('m a','সমস্যা: '+e.message,dots);
+ }finally{
+  dots.remove();
+  busy=false;
+  if(!('speechSynthesis' in window)||!speechSynthesis.speaking){
+   setSt('প্রস্তুত');
+  }
+ }
+}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,on=false;
+
+if(SR){
+ rec=new SR();
+ rec.lang='bn-BD';
+ rec.interimResults=false;
+ rec.continuous=false;
+ rec.onstart=()=>{on=true;$('#mic').classList.add('on');setSt('শুনছি...')};
+ rec.onend=()=>{on=false;$('#mic').classList.remove('on');if(!busy)setSt('প্রস্তুত')};
+ rec.onerror=()=>{on=false;$('#mic').classList.remove('on');setSt('প্রস্তুত')};
+ rec.onresult=e=>send(e.results[0][0].transcript);
+}
+
+$('#mic').onclick=()=>{
+ if(!rec){add('m a','এই ব্রাউজারে ভয়েস ইনপুট নেই। Chrome ব্যবহার করুন অথবা লিখুন।');return}
+ if(busy)return;
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+ try{on?rec.stop():rec.start()}catch(e){setSt('মাইক ব্যবহার করা যাচ্ছে না')}
+};
+
+$('#f').onsubmit=e=>{
+ e.preventDefault();
+ const value=$('#inp').value;
+ if(!value.trim())return;
+ $('#inp').value='';
+ send(value);
+};
+
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>send(b.textContent));
-$('#gear').onclick=()=>{$('#key').value=store.get('key');$('#tok').value=store.get('tok');$('#dlg').showModal()};
-$('#save').onclick=()=>{store.set('key',$('#key').value.trim());store.set('tok',$('#tok').value.trim());$('#dlg').close()};
+
+$('#gear').onclick=()=>{
+ $('#key').value=store.get('key');
+ $('#tok').value=store.get('tok');
+ $('#dlg').showModal();
+};
+
+$('#save').onclick=()=>{
+ const key=$('#key').value.trim();
+ const tok=$('#tok').value.trim();
+ if(!key){alert('Gemini API Key দিন।');return}
+ store.set('key',key);
+ store.set('tok',tok);
+ $('#dlg').close();
+ setSt('প্রস্তুত');
+};
 </script>
 </body>
 </html>
+
